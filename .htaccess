@@ -1,0 +1,4 @@
+RewriteEngine On
+Options All -Indexes
+AddDefaultCharset utf-8
+RewriteRule ^([a-zA-Z0-9/ñÑ,_-]+)$ index.php?views=$1 [L,QSA]
