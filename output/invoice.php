@@ -3,13 +3,13 @@
 
 $peticionAjax=true;
 
-require_once "../config/DIRS.php";
-require_once "../".DIR_CONFIG."APP.php";
+require_once dirname(__DIR__) . '/config/DIRS.php';
+require_once project_path(DIR_CONFIG . 'APP.php');
 
 $id = (isset($_GET['id'])) ? $_GET['id'] : 0;
 
 // Instancia al controlador factura
-require_once "../".DIR_CONTROLLERS."facturaControlador.php";
+require_once project_path(DIR_CONTROLLERS . 'facturaControlador.php');
 $ins_factura = new facturaControlador();
 
 $datos_factura = $ins_factura->datos_factura_controlador("unico", $id);
@@ -18,14 +18,14 @@ if($datos_factura->rowCount() == 1) {
 	$datos_factura = $datos_factura->fetch();
 
 	// Instancia al controlador de empresa
-	require_once "../".DIR_CONTROLLERS."empresaControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'empresaControlador.php');
 	$ins_empresa = new empresaControlador();
 	
 	$datos_empresa = $ins_empresa->datos_empresa_controlador();
 	$datos_empresa = $datos_empresa->fetch();
 
 	// Instancia al controlador de cliente
-	require_once "../".DIR_CONTROLLERS."clienteControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'clienteControlador.php');
 	$ins_cliente = new clienteControlador();
 	
 	$datos_cliente = $ins_cliente->datos_cliente_controlador("unico", mainModel::encryption($datos_factura['cliente_id']));
@@ -33,7 +33,7 @@ if($datos_factura->rowCount() == 1) {
 
 	// Instancia al controlador de banco
 	if($datos_factura['banco_id'] != '0') {
-		require_once "../".DIR_CONTROLLERS."bancoControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'bancoControlador.php');
 		$ins_banco = new bancoControlador();
 
 		$datos_banco = $ins_banco->datos_banco_controlador("unico", mainModel::encryption($datos_factura['banco_id']));
@@ -65,7 +65,7 @@ if($datos_factura->rowCount() == 1) {
 	// Se controla el numero de albaranes a procesar
 	$pdf->set_AlbaranesPendientes($detalle_factura->rowCount());
 
-	require_once "../".DIR_CONTROLLERS."albaranControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'albaranControlador.php');
 	$ins_albaran = new albaranControlador();
 
 	$baseImponible = 0.0;

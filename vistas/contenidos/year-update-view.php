@@ -17,7 +17,7 @@
 
 <div class="container-fluid">
 <?php
-	require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 	$ins_ejercicio = new ejercicioControlador();
 
 	$datos_ejercicio = $ins_ejercicio->datos_ejercicio_controlador("unico", $pagina[1]);

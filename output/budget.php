@@ -1,14 +1,14 @@
 <?php
 
 $peticionAjax=true;
-	
-require_once "../config/DIRS.php";
-require_once "../".DIR_CONFIG."APP.php";
+
+require_once dirname(__DIR__) . '/config/DIRS.php';
+require_once project_path(DIR_CONFIG . 'APP.php');
 
 $id = (isset($_GET['id'])) ? $_GET['id'] : 0;
 
 // Instancia al controlador presupuesto
-require_once "../".DIR_CONTROLLERS."presupuestoControlador.php";
+require_once project_path(DIR_CONTROLLERS . 'presupuestoControlador.php');
 $ins_presupuesto = new presupuestoControlador();
 
 $datos_presupuesto = $ins_presupuesto->datos_presupuesto_controlador("unico", $id);

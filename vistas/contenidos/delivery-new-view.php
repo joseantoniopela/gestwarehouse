@@ -1,9 +1,9 @@
 <?php
-require_once "./".DIR_CONTROLLERS."albaranControlador.php";
 $ins_albaran = new albaranControlador();
 
-require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
 $ins_ejercicio = new ejercicioControlador();
+require_once project_path(DIR_CONTROLLERS . 'albaranControlador.php');
+require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 $ejercicio_activo = $ins_ejercicio->ejercicio_activo_controlador();
 
 if(empty($_SESSION['datos_albaran'])) {
@@ -167,4 +167,4 @@ if(empty($_SESSION['datos_albaran'])) {
 	</div>
 </div>
 <?php include_once 'delivery-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'albaran.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'albaran.php'); ?>

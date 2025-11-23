@@ -126,4 +126,4 @@ if(empty($_SESSION['datos_stock'])) {
 	</div>
 </div>
 <?php include_once 'stock-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'stock.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'stock.php'); ?>

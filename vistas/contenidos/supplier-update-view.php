@@ -23,7 +23,7 @@
 
 <div class="container-fluid">
 <?php
-	require_once "./".DIR_CONTROLLERS."proveedorControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'proveedorControlador.php');
 	$ins_proveedor = new proveedorControlador();
 
 	$datos_proveedor = $ins_proveedor->datos_proveedor_controlador("unico", $pagina[1]);

@@ -1,9 +1,9 @@
 <?php
-require_once "./".DIR_CONTROLLERS."presupuestoControlador.php";
-$ins_presupuesto = new presupuestoControlador();
+	require_once project_path(DIR_CONTROLLERS . 'presupuestoControlador.php');
+	$ins_presupuesto = new presupuestoControlador();
 
-require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
-$ins_ejercicio = new ejercicioControlador();
+	require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
+	$ins_ejercicio = new ejercicioControlador();
 $ejercicio_activo = $ins_ejercicio->ejercicio_activo_controlador();
 
 if(empty($_SESSION['datos_presupuesto'])) {
@@ -167,4 +167,4 @@ if(empty($_SESSION['datos_presupuesto'])) {
 	</div>
 </div>
 <?php include_once 'budget-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'presupuesto.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'presupuesto.php'); ?>

@@ -1,5 +1,5 @@
 <?php
-	require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 	$ins_ejercicio = new ejercicioControlador();
 ?>
 <!-- Page header -->
@@ -12,7 +12,7 @@
 <!-- Content -->
 <div class="full-box tile-container">
 	<?php
-		require_once "./".DIR_CONTROLLERS."/clienteControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'clienteControlador.php');
 		$ins_cliente = new clienteControlador();
 		$total_clientes = $ins_cliente->datos_cliente_controlador("contar", 0);
 	?>
@@ -25,7 +25,7 @@
 	</a>
 	
 	<?php
-		require_once "./".DIR_CONTROLLERS."/facturaControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'facturaControlador.php');
 		$ins_factura = new facturaControlador();
 		$total_facturas = $ins_factura->datos_factura_controlador("contar", 0);
 	?>
@@ -38,7 +38,7 @@
 	</a>
 	
 	<?php
-		require_once "./".DIR_CONTROLLERS."/albaranControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'albaranControlador.php');
 		$ins_albaran = new albaranControlador();
 		$total_albaranes = $ins_albaran->datos_albaran_controlador("contar", 0);
 	?>
@@ -51,7 +51,7 @@
 	</a>
 	
 	<?php
-		require_once "./".DIR_CONTROLLERS."/presupuestoControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'presupuestoControlador.php');
 		$ins_presupuesto = new presupuestoControlador();
 		$total_presupuestos = $ins_presupuesto->datos_presupuesto_controlador("contar", 0);
 	?>
@@ -64,7 +64,7 @@
 	</a>
 	
 	<?php
-		require_once "./".DIR_CONTROLLERS."/presupuesto2Controlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'presupuesto2Controlador.php');
 		$ins_presupuesto2 = new presupuesto2Controlador();
 		$total_presupuestos2 = $ins_presupuesto2->datos_presupuesto2_controlador("contar", 0);
 	?>
@@ -77,7 +77,7 @@
 	</a>
 	
 	<?php
-		require_once "./".DIR_CONTROLLERS."/productoControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'productoControlador.php');
 		$ins_producto = new productoControlador();
 		$total_productos = $ins_producto->datos_producto_controlador("contar", 0);
 	?>
@@ -90,7 +90,7 @@
 	</a>
 	
 	<?php
-		require_once "./".DIR_CONTROLLERS."/familiaControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'familiaControlador.php');
 		$ins_familia = new familiaControlador();
 		$total_familias = $ins_familia->datos_familia_controlador("contar", 0);
 	?>
@@ -103,7 +103,7 @@
 	</a>
 
 	<?php
-		require_once "./".DIR_CONTROLLERS."/proveedorControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'proveedorControlador.php');
 		$ins_proveedor = new proveedorControlador();
 		$total_proveedores = $ins_proveedor->datos_proveedor_controlador("contar", 0);
 	?>
@@ -116,7 +116,7 @@
 	</a>
 	
 	<?php
-		require_once "./".DIR_CONTROLLERS."/ejercicioControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 		$ins_ejercicio = new ejercicioControlador();
 		$total_ejercicios = $ins_ejercicio->datos_ejercicio_controlador("contar", 0);
 	?>
@@ -129,7 +129,7 @@
 	</a>
 
 	<?php
-		require_once "./".DIR_CONTROLLERS."/bancoControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'bancoControlador.php');
 		$ins_banco = new bancoControlador();
 		$total_bancos = $ins_banco->datos_banco_controlador("contar", 0);
 	?>
@@ -142,10 +142,10 @@
 	</a>
 
 	<?php
-		if($_SESSION['privilegio_gw'] == 1) {
-			require_once "./".DIR_CONTROLLERS."/usuarioControlador.php";
-			$ins_usuario = new usuarioControlador();
-			$total_usuarios = $ins_usuario->datos_usuario_controlador("contar", 0);
+			if($_SESSION['privilegio_gw'] == 1) {
+				require_once project_path(DIR_CONTROLLERS . 'usuarioControlador.php');
+				$ins_usuario = new usuarioControlador();
+				$total_usuarios = $ins_usuario->datos_usuario_controlador("contar", 0);
 	?>
 	<a href="<?php echo SERVERURL; ?>user-list/" class="tile">
 		<div class="tile-tittle">Usuarios</div>

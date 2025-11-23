@@ -29,6 +29,9 @@ const SECRET_KEY='$GESTWAREHOUSE@2023'; // Tiene que ir en comillas simples
 const SECRET_IV='037970';
 const FILE_LOPD="texto_lopd.txt";
 
+const API_VERIFACTU_URL = "https://facturae.irenesolutions.com:8050/Kivu/Taxes/Verifactu/Invoices/";
+const API_VERIFACTU_KEY = "amFtdW5vekBqYW1pbmZvcm1hdGljYS5lczpqYW11bm96NTIzNTc0NTlZ";
+
 require_once "DIRS.php";
 
 ?>

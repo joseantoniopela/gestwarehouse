@@ -1,6 +1,7 @@
 <?php
 	$peticionAjax=true;
-	require_once "../config/APP.php";
+	require_once dirname(__DIR__) . '/config/DIRS.php';
+	require_once project_path(DIR_CONFIG . 'APP.php');
 
 	if(isset($_POST['buscar_cliente']) || isset($_POST['id_agregar_cliente']) || isset($_POST['id_eliminar_cliente'])
 	   || isset($_POST['buscar_albaranes']) || isset($_POST['id_lista_albaranes']) || isset($_POST['id_eliminar_albaran'])
@@ -9,7 +10,7 @@
 	   || isset($_POST['id_agregar_observaciones'])) {
 
 		/*--------- Instancia al controlador ---------*/
-		require_once "../".DIR_CONTROLLERS."facturaControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'facturaControlador.php');
 		$ins_factura = new facturaControlador();
 
 		/*--------- Buscar cliente ---------*/

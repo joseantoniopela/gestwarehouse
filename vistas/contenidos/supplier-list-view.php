@@ -1,9 +1,9 @@
 <?php
-require_once "./".DIR_CONTROLLERS."proveedorControlador.php";
+require_once project_path(DIR_CONTROLLERS . 'proveedorControlador.php');
 $ins_proveedor = new proveedorControlador();
 
 $modulo_activo = $ins_proveedor->modulo_activo($pagina[0]);
-require_once "./".DIR_CONFIG."paramsSearchList.php";
+require_once project_path(DIR_CONFIG . 'paramsSearchList.php');
 ?>
 
 <div class="full-box page-header">
@@ -45,4 +45,4 @@ require_once "./".DIR_CONFIG."paramsSearchList.php";
 	echo $ins_proveedor->paginador_proveedor_controlador($num_pagina, REG_PAGINAS, $_SESSION['privilegio_gw'], $pagina[0], $campo_orden, $criterio_orden, $criterio_busqueda);
 ?>
 </div>
-<?php include_once './'.DIR_INCLUDES.'search-list-fields.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'search-list-fields.php'); ?>

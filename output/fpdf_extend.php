@@ -150,7 +150,7 @@ class PDF_Extend extends FPDF {
 		$this->SetXY($this->x0, $this->y0+5);
 		$this->Cell(80,0,utf8_decode($datos_empresa['cif']),0,0,'C');
 
-		$this->Image('../'.DIR_IMG.'logo.png',25,28,80,0,'PNG');
+		$this->Image(project_path(DIR_IMG . 'logo.png'),25,28,80,0,'PNG');
 
 		$this->SetFont('Arial','B',10);
 		$this->SetTextColor(0,0,128);
@@ -538,7 +538,7 @@ class PDF_Extend extends FPDF {
 		$this->SetXY($this->x0, $this->y0+5);
 		$this->Cell(80,0,utf8_decode($datos_empresa['cif']),0,0,'C');
 
-		$this->Image('../'.DIR_IMG.'logo.png',25,28,80,0,'PNG');
+		$this->Image(project_path(DIR_IMG . 'logo.png'),25,28,80,0,'PNG');
 
 		$this->SetFont('Arial','B',10);
 		$this->SetTextColor(0,0,128);

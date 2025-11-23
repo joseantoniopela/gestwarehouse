@@ -1,10 +1,11 @@
 <?php
 	$peticionAjax=true;
-	require_once "../config/APP.php";
+	require_once dirname(__DIR__) . '/config/DIRS.php';
+	require_once project_path(DIR_CONFIG . 'APP.php');
 
 	if(isset($_POST['backup_store']) || isset($_POST['backup_restore'])) {
 		/*--------- Instancia al controlador ---------*/
-		require_once "../".DIR_CONTROLLERS."backupControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'backupControlador.php');
 		$ins_backup = new backupControlador();
 
 		/*--------- Realizar un backup ---------*/

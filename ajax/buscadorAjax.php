@@ -1,5 +1,6 @@
 <?php
-require_once "../config/APP.php";
+require_once dirname(__DIR__) . '/config/DIRS.php';
+require_once project_path(DIR_CONFIG . 'APP.php');
 session_start(['name'=>APP_NAME]);
 
 if(isset($_POST['busqueda_inicial']) || isset($_POST['eliminar_busqueda']) 

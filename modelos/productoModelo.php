@@ -1,6 +1,6 @@
 <?php
 	
-	require_once "mainModel.php";
+	require_once __DIR__ . '/mainModel.php';
 
 	class productoModelo extends mainModel {
 		

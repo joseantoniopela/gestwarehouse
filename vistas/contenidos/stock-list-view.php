@@ -1,9 +1,9 @@
 <?php
-require_once "./".DIR_CONTROLLERS."stockControlador.php";
+require_once project_path(DIR_CONTROLLERS . 'stockControlador.php');
 $ins_stock = new stockControlador();
 
 $modulo_activo = $ins_stock->modulo_activo($pagina[0]);
-require_once "./".DIR_CONFIG."paramsSearchList.php";
+require_once project_path(DIR_CONFIG . 'paramsSearchList.php');
 
 // Se limpian algunos campos que puedan existir en la sesión de albaranes anteriores
 unset($_SESSION['datos_stock']);
@@ -64,4 +64,4 @@ unset($_SESSION['producto_eliminado']);
 	echo $ins_stock->paginador_stock_controlador($num_pagina, REG_PAGINAS, $_SESSION['privilegio_gw'], $pagina[0], $campo_orden, $criterio_orden, $criterio_busqueda, $fecha_inicio, $fecha_fin);
 ?>
 </div>
-<?php include_once './'.DIR_INCLUDES.'search-list-fields.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'search-list-fields.php'); ?>

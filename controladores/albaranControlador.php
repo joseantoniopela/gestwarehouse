@@ -1,10 +1,11 @@
 <?php
 
 	if($peticionAjax) {
-		require_once "../config/DIRS.php";
-		require_once "../".DIR_MODELS."albaranModelo.php";
+		require_once dirname(__DIR__) . '/config/DIRS.php';
+		require_once project_path(DIR_MODELS . 'albaranModelo.php');
 	} else {
-		require_once "./".DIR_MODELS."albaranModelo.php";
+		require_once dirname(__DIR__) . '/config/DIRS.php';
+		require_once project_path(DIR_MODELS . 'albaranModelo.php');
 	}
 
 	class albaranControlador extends albaranModelo {
@@ -795,7 +796,8 @@
 			$pagina = (isset($pagina) && $pagina > 0) ? (int) $pagina : 1;
 			$inicio = ($pagina > 0) ? (($pagina*$registros)-$registros) : 0;
 
-//			require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
+
+//			require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 //			$ins_ejercicio = new ejercicioControlador();
 		
 //			$cadena_busqueda = "ejercicio = ".$ins_ejercicio->ejercicio_activo_controlador();
@@ -884,7 +886,7 @@
 
 		/*--------- Controlador control campos albaran ---------*/
 		public static function obtener_nuevo_num_albaran_controlador() {
-			require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
+			require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 			$ins_ejercicio = new ejercicioControlador();
 			$ejercicio = $ins_ejercicio->ejercicio_activo_controlador();
 			

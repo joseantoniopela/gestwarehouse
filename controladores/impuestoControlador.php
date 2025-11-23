@@ -1,10 +1,11 @@
 <?php
 
 	if($peticionAjax) {
-		require_once "../config/DIRS.php";
-		require_once "../".DIR_MODELS."impuestoModelo.php";
+		require_once dirname(__DIR__) . '/config/DIRS.php';
+		require_once project_path(DIR_MODELS . 'impuestoModelo.php');
 	} else {
-		require_once "./".DIR_MODELS."impuestoModelo.php";
+		require_once dirname(__DIR__) . '/config/DIRS.php';
+		require_once project_path(DIR_MODELS . 'impuestoModelo.php');
 	}
 
 	class impuestoControlador extends impuestoModelo {

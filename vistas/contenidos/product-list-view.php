@@ -1,13 +1,13 @@
 <?php
-	require_once "./".DIR_CONTROLLERS."productoControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'productoControlador.php');
 	$ins_producto = new productoControlador();
 
-	require_once "./".DIR_CONTROLLERS."familiaControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'familiaControlador.php');
 	$ins_familia = new familiaControlador();
 	$lista_familias = $ins_familia->datos_familia_controlador('contar', 0)->fetchAll();
 
 	$modulo_activo = $ins_producto->modulo_activo($pagina[0]);
-	require_once "./".DIR_CONFIG."paramsSearchList.php";
+	require_once project_path(DIR_CONFIG . 'paramsSearchList.php');
 ?>
 
 <div class="full-box page-header">
@@ -75,6 +75,6 @@
 	echo $ins_producto->paginador_producto_controlador($num_pagina, REG_PAGINAS, $_SESSION['privilegio_gw'], $pagina[0], $campo_orden, $criterio_orden, $familia_busqueda, $almacenable_busqueda, $criterio_busqueda);
 ?>
 </div>
-<?php include_once './'.DIR_INCLUDES.'search-list-fields.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'search-list-fields.php'); ?>
 <?php include_once 'product-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'producto.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'producto.php'); ?>

@@ -1,11 +1,12 @@
 <?php
 	$peticionAjax=true;
-	require_once "../config/APP.php";
+	require_once dirname(__DIR__) . '/config/DIRS.php';
+	require_once project_path(DIR_CONFIG . 'APP.php');
 
 	if(isset($_POST['cliente_cliente_reg']) || isset($_POST['cliente_id_up']) || isset($_POST['cliente_id_del'])) {
 
 		/*--------- Instancia al controlador ---------*/
-		require_once "../".DIR_CONTROLLERS."clienteControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'clienteControlador.php');
 		$ins_cliente = new clienteControlador();
 
 		/*--------- Agregar un cliente ---------*/

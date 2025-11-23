@@ -24,7 +24,7 @@
 </div>
 <?php
 	if(isset($_POST['usuario_log']) && isset($_POST['clave_log'])) {
-		require_once "./".DIR_CONTROLLERS."loginControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'loginControlador.php');
 		
 		$ins_login=new loginControlador();
 		

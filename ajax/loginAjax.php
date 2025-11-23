@@ -1,6 +1,7 @@
 <?php
 	$peticionAjax=true;
-	require_once "../config/APP.php";
+	require_once dirname(__DIR__) . '/config/DIRS.php';
+	require_once project_path(DIR_CONFIG . 'APP.php');
 
 	if(isset($_POST['token']) && isset($_POST['usuario'])){
 		/*--------- Instancia al controlador ---------*/

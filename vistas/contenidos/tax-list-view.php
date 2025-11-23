@@ -1,9 +1,9 @@
 <?php
-	require_once "./".DIR_CONTROLLERS."impuestoControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'impuestoControlador.php');
 	$ins_impuesto = new impuestoControlador();
 
 	$modulo_activo = $ins_impuesto->modulo_activo($pagina[0]);
-	require_once "./".DIR_CONFIG."paramsSearchList.php";
+	require_once project_path(DIR_CONFIG . 'paramsSearchList.php');
 ?>
 
 <div class="full-box page-header">
@@ -45,4 +45,4 @@
 	echo $ins_impuesto->paginador_impuesto_controlador($num_pagina, REG_PAGINAS, $_SESSION['privilegio_gw'], $pagina[0], $campo_orden, $criterio_orden, $criterio_busqueda);
 ?>
 </div>
-<?php include_once './'.DIR_INCLUDES.'search-list-fields.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'search-list-fields.php'); ?>

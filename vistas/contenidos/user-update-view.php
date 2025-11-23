@@ -28,7 +28,7 @@
 
 <div class="container-fluid">
 <?php
-	require_once "./".DIR_CONTROLLERS."usuarioControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'usuarioControlador.php');
 	$ins_usuario = new usuarioControlador();
 
 	$datos_usuario = $ins_usuario->datos_usuario_controlador("unico", $pagina[1]);

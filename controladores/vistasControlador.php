@@ -1,12 +1,12 @@
 <?php
 	
-require_once "./".DIR_MODELS."vistasModelo.php";
+require_once project_path(DIR_MODELS . 'vistasModelo.php');
 
 class vistasControlador extends vistasModelo{
 
 	/*--------- Controlador obtener plantilla ---------*/
 	public function obtener_plantilla_controlador(){
-		return require_once "./".DIR_VIEWS."plantilla.php";
+		return require_once project_path(DIR_VIEWS . 'plantilla.php');
 	}
 
 	/*--------- Controlador obtener vistas ---------*/

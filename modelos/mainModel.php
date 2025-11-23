@@ -1,11 +1,14 @@
 <?php
 	
-	if($peticionAjax) {
-		require_once "../config/DIRS.php";
-		require_once "../".DIR_CONFIG."SERVER.php";
-	} else {
-		require_once "./".DIR_CONFIG."SERVER.php";
-	}
+//	if($peticionAjax) {
+//		require_once "../config/DIRS.php";
+//		require_once "../".DIR_CONFIG."SERVER.php";
+//	} else {
+//		require_once project_path(DIR_CONFIG . 'SERVER.php');
+//	}
+// // Cargar configuración con rutas absolutas basadas en la ubicación de este archivo
+require_once dirname(__DIR__) . '/config/DIRS.php';
+require_once dirname(__DIR__) . '/config/SERVER.php';
 
 	class mainModel{
 

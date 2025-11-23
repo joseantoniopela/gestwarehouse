@@ -3,13 +3,12 @@
 
 $peticionAjax=true;
 
-require_once "../config/DIRS.php";
-require_once "../".DIR_CONFIG."APP.php";
+require_once dirname(__DIR__) . '/config/DIRS.php';
+require_once project_path(DIR_CONFIG . 'APP.php');
 
 $id = (isset($_GET['id'])) ? $_GET['id'] : 0;
-
 // Instancia al controlador producto
-require_once "../".DIR_CONTROLLERS."productoControlador.php";
+require_once project_path(DIR_CONTROLLERS . 'productoControlador.php');
 $ins_producto = new productoControlador();
 
 $listado_productos = $ins_producto->listado_stock_producto_controlador($id);

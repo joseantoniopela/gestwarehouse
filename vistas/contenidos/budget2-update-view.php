@@ -14,7 +14,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 </div>
 <div class="container-fluid">
 	<?php
-	require_once "./".DIR_CONTROLLERS."presupuesto2Controlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'presupuesto2Controlador.php');
 	$ins_presupuesto = new presupuesto2Controlador();
 	$datos_presupuesto = $ins_presupuesto->datos_presupuesto2_controlador("unico", $pagina[1]);
 
@@ -34,7 +34,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 		// Obtenemos los datos del cliente y los ponemos en la sesión, por primera vez
 		// Para que en cada recarga no vuelva a obtener los datos
 		if(empty($_SESSION['cliente_eliminado'])) {
-			require_once "./".DIR_CONTROLLERS."clienteControlador.php";
+			require_once project_path(DIR_CONTROLLERS . 'clienteControlador.php');
 			$ins_cliente = new clienteControlador();
 			$datos_cliente = $ins_cliente->datos_cliente_controlador("unico", $lc->encryption( $campos['cliente_id']));
 			$campos_cliente = $datos_cliente->fetch();
@@ -226,4 +226,4 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 	<?php } ?>
 </div>
 <?php include_once 'budget2-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'presupuesto2.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'presupuesto2.php'); ?>

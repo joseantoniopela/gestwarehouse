@@ -1,10 +1,10 @@
 <?php
 	
-	require_once "mainModel.php";
+	require_once __DIR__ . '/mainModel.php';
 
 	class loginModelo extends mainModel{
 
-		/*--------- Modelo iniciar sesión ---------*/
+		/*--------- Modelo iniciar sesiï¿½n ---------*/
 		protected static function iniciar_sesion_modelo($datos) {
 			$sql=mainModel::conectar()->prepare("SELECT * FROM usuarios WHERE usuario=:Usuario AND password=:Clave");
 			

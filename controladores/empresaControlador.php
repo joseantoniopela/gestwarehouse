@@ -1,10 +1,11 @@
 <?php
 
 	if($peticionAjax) {
-		require_once "../config/DIRS.php";
-		require_once "../".DIR_MODELS."empresaModelo.php";
+		require_once dirname(__DIR__) . '/config/DIRS.php';
+		require_once project_path(DIR_MODELS . 'empresaModelo.php');
 	} else {
-		require_once "./".DIR_MODELS."empresaModelo.php";
+		require_once dirname(__DIR__) . '/config/DIRS.php';
+		require_once project_path(DIR_MODELS . 'empresaModelo.php');
 	}
 
 	class empresaControlador extends empresaModelo {

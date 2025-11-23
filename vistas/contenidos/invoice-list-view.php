@@ -1,13 +1,13 @@
 <?php
-require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
+require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 $ins_ejercicio = new ejercicioControlador();
 $lista_ejercicios = $ins_ejercicio->datos_ejercicio_controlador('contar', 0)->fetchAll();
 
-require_once "./".DIR_CONTROLLERS."facturaControlador.php";
+require_once project_path(DIR_CONTROLLERS . 'facturaControlador.php');
 $ins_factura = new facturaControlador();
 
 $modulo_activo = $ins_factura->modulo_activo($pagina[0]);
-require_once "./".DIR_CONFIG."paramsSearchList.php";
+require_once project_path(DIR_CONFIG . 'paramsSearchList.php');
 
 // Por defecto, se marca el ejercicio activo para las búsquedas
 if($ejercicio_busqueda == "") {
@@ -96,4 +96,4 @@ unset($_SESSION['albaran_eliminado']);
 	echo $ins_factura->paginador_factura_controlador($num_pagina, REG_PAGINAS, $_SESSION['privilegio_gw'], $pagina[0], $campo_orden, $criterio_orden, $criterio_busqueda, $fecha_inicio, $fecha_fin, $estado_factura, $ejercicio_busqueda);
 ?>
 </div>
-<?php include_once './'.DIR_INCLUDES.'search-list-fields.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'search-list-fields.php'); ?>

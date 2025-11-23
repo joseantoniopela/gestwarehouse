@@ -20,10 +20,10 @@
 				"user-list","user-new","user-update",
 				"year-list","year-new","year-update"];
 			if(in_array($vistas, $listaBlanca)){
-				if(is_file("./".DIR_VIEWS_APP.$vistas."-view.php")){
-					$contenido="./".DIR_VIEWS_APP.$vistas."-view.php";
+				if(is_file(project_path(DIR_VIEWS_APP . $vistas . '-view.php'))){
+					$contenido = project_path(DIR_VIEWS_APP . $vistas . '-view.php');
 				}else{
-					$contenido="404";
+					$contenido = "404";
 				}
 			}elseif($vistas=="login" || $vistas=="index"){
 				$contenido="login";

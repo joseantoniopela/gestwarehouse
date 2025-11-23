@@ -1,11 +1,12 @@
 <?php
 	$peticionAjax=true;
-	require_once "../config/APP.php";
+	require_once dirname(__DIR__) . '/config/DIRS.php';
+	require_once project_path(DIR_CONFIG . 'APP.php');
 
 	if(isset($_POST['empresa_cif_reg']) || isset($_POST['empresa_id_up']) || isset($_POST['empresa_id_del'])) {
 
 		/*--------- Instancia al controlador ---------*/
-		require_once "../".DIR_CONTROLLERS."empresaControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'empresaControlador.php');
 		$ins_empresa = new empresaControlador();
 
 		/*--------- Agregar un empresa ---------*/

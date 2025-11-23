@@ -14,7 +14,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 </div>
 <div class="container-fluid">
 	<?php
-	require_once "./".DIR_CONTROLLERS."albaranControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'albaranControlador.php');
 	$ins_albaran = new albaranControlador();
 	$datos_albaran = $ins_albaran->datos_albaran_controlador("unico", $pagina[1]);
 
@@ -23,7 +23,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 		// Se comprueba si la factura está cobrada
 		$factura_cobrada = 0;
 		if($campos['factura_id'] != 0) {
-			require_once "./".DIR_CONTROLLERS."facturaControlador.php";
+			require_once project_path(DIR_CONTROLLERS . 'facturaControlador.php');
 			$ins_factura = new facturaControlador();
 			$datos_factura = $ins_factura->datos_factura_controlador("unico", mainModel::encryption($campos['factura_id']))->fetch();
 			$factura_cobrada = $datos_factura['estado'];
@@ -42,7 +42,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 		// Obtenemos los datos del cliente y los ponemos en la sesión, por primera vez
 		// Para que en cada recarga no vuelva a obtener los datos
 		if(empty($_SESSION['cliente_eliminado'])) {
-			require_once "./".DIR_CONTROLLERS."clienteControlador.php";
+				require_once project_path(DIR_CONTROLLERS . 'clienteControlador.php');
 			$ins_cliente = new clienteControlador();
 			$datos_cliente = $ins_cliente->datos_cliente_controlador("unico", $lc->encryption($campos['cliente_id']));
 			$campos_cliente = $datos_cliente->fetch();
@@ -239,4 +239,4 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 	<?php } ?>
 </div>
 <?php include_once 'delivery-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'albaran.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'albaran.php'); ?>

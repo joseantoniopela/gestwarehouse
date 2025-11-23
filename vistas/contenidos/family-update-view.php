@@ -23,7 +23,7 @@
 
 <div class="container-fluid">
 <?php
-	require_once "./".DIR_CONTROLLERS."familiaControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'familiaControlador.php');
 	$ins_familia = new familiaControlador();
 
 	$datos_familia = $ins_familia->datos_familia_controlador("unico", $pagina[1]);
@@ -66,4 +66,4 @@
 <?php } ?>
 	
 </div>
-<?php include_once './'.DIR_INCLUDES.'familia.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'familia.php'); ?>

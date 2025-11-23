@@ -23,7 +23,7 @@
 
 <div class="container-fluid">
 <?php
-	require_once "./".DIR_CONTROLLERS."impuestoControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'impuestoControlador.php');
 	$ins_impuesto = new impuestoControlador();
 
 	$datos_impuesto = $ins_impuesto->datos_impuesto_controlador("unico", $pagina[1]);

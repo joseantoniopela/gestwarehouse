@@ -17,7 +17,7 @@
 
 <div class="container-fluid">
 <?php
-	require_once "./".DIR_CONTROLLERS."familiaControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'familiaControlador.php');
 	$ins_familia = new familiaControlador();
 
 	$datos_familia = $ins_familia->datos_familia_controlador("contar", "");

@@ -3,12 +3,11 @@
 		echo $lc->forzar_cierre_sesion_controlador();
 		exit();
 	}
-
-	require_once "./".DIR_CONTROLLERS."usuarioControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'usuarioControlador.php');
 	$ins_usuario = new usuarioControlador();
 
 	$modulo_activo = $ins_usuario->modulo_activo($pagina[0]);
-	require_once "./".DIR_CONFIG."paramsSearchList.php";
+	require_once project_path(DIR_CONFIG . 'paramsSearchList.php');
 ?>
 
 <div class="full-box page-header">
@@ -50,4 +49,4 @@
 	echo $ins_usuario->paginador_usuario_controlador($num_pagina, REG_PAGINAS, $_SESSION['id_gw'], $_SESSION['privilegio_gw'], $pagina[0], $campo_orden, $criterio_orden, $criterio_busqueda);
 ?>
 </div>
-<?php include_once './'.DIR_INCLUDES.'search-list-fields.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'search-list-fields.php'); ?>

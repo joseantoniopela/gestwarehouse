@@ -15,7 +15,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 </div>
 <div class="container-fluid">
 	<?php
-	require_once "./".DIR_CONTROLLERS."clienteControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'clienteControlador.php');
 	$ins_cliente = new clienteControlador();
 
 	$datos_cliente = $ins_cliente->datos_cliente_controlador( "unico", $pagina[1]);

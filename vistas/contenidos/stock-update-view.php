@@ -14,7 +14,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 </div>
 <div class="container-fluid">
 	<?php
-	require_once "./".DIR_CONTROLLERS."stockControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'stockControlador.php');
 	$ins_stock = new stockControlador();
 	$datos_stock = $ins_stock->datos_stock_controlador( "unico", $pagina[1]);
 
@@ -32,7 +32,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 		// Obtenemos los datos del proveedor y los ponemos en la sesión, por primera vez
 		// Para que en cada recarga no vuelva a obtener los datos
 		if(empty($_SESSION['proveedor_eliminado'])) {
-			require_once "./".DIR_CONTROLLERS."proveedorControlador.php";
+			require_once project_path(DIR_CONTROLLERS . 'proveedorControlador.php');
 			$ins_proveedor = new proveedorControlador();
 			$datos_proveedor = $ins_proveedor->datos_proveedor_controlador( "unico", $lc->encryption( $campos['proveedor_id']));
 			$campos_proveedor = $datos_proveedor->fetch();
@@ -182,4 +182,4 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 	<?php } ?>
 </div>
 <?php include_once 'stock-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'stock.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'stock.php'); ?>

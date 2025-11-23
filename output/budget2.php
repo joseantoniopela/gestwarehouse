@@ -1,14 +1,13 @@
 <?php
 
 $peticionAjax=true;
-	
-require_once "../config/DIRS.php";
-require_once "../".DIR_CONFIG."APP.php";
+
+require_once dirname(__DIR__) . '/config/DIRS.php';
+require_once project_path(DIR_CONFIG . 'APP.php');
 
 $id = (isset($_GET['id'])) ? $_GET['id'] : 0;
-
 // Instancia al controlador presupuesto2
-require_once "../".DIR_CONTROLLERS."presupuesto2Controlador.php";
+require_once project_path(DIR_CONTROLLERS . 'presupuesto2Controlador.php');
 $ins_presupuesto = new presupuesto2Controlador();
 
 $datos_presupuesto = $ins_presupuesto->datos_presupuesto2_controlador("unico", $id);
@@ -17,14 +16,14 @@ if($datos_presupuesto->rowCount() == 1) {
 	$datos_presupuesto = $datos_presupuesto->fetch();
 
 	// Instancia al controlador de empresa
-	require_once "../".DIR_CONTROLLERS."empresaControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'empresaControlador.php');
 	$ins_empresa = new empresaControlador();
 	
 	$datos_empresa = $ins_empresa->datos_empresa_controlador();
 	$datos_empresa = $datos_empresa->fetch();
 
 	// Instancia al controlador de cliente
-	require_once "../".DIR_CONTROLLERS."clienteControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'clienteControlador.php');
 	$ins_cliente = new clienteControlador();
 	
 	$datos_cliente = $ins_cliente->datos_cliente_controlador("unico", mainModel::encryption($datos_presupuesto['cliente_id']));

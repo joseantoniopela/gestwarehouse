@@ -4,7 +4,7 @@
     </h3>
 </div>
 <?php
-	require_once "./".DIR_CONTROLLERS."empresaControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'empresaControlador.php');
 	$ins_empresa = new empresaControlador();
 
 	$datos_empresa = $ins_empresa->datos_empresa_controlador();

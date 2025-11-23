@@ -1,11 +1,12 @@
 <?php
 	$peticionAjax=true;
-	require_once "../config/APP.php";
+	require_once dirname(__DIR__) . '/config/DIRS.php';
+	require_once project_path(DIR_CONFIG . 'APP.php');
 
 	if(isset($_POST['ejercicio_ejercicio_reg']) || isset($_POST['ejercicio_id_up']) || isset($_POST['ejercicio_id_del'])) {
 
 		/*--------- Instancia al controlador ---------*/
-		require_once "../".DIR_CONTROLLERS."ejercicioControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 		$ins_ejercicio = new ejercicioControlador();
 
 		/*--------- Agregar un ejercicio ---------*/

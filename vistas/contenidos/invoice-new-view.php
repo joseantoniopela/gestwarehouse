@@ -1,14 +1,14 @@
 <?php
-require_once "./".DIR_CONTROLLERS."facturaControlador.php";
-$ins_factura = new facturaControlador();
+	require_once project_path(DIR_CONTROLLERS . 'facturaControlador.php');
+	$ins_factura = new facturaControlador();
 
-require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
-$ins_ejercicio = new ejercicioControlador();
-$ejercicio_activo = $ins_ejercicio->ejercicio_activo_controlador();
+	require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
+	$ins_ejercicio = new ejercicioControlador();
+	$ejercicio_activo = $ins_ejercicio->ejercicio_activo_controlador();
 
-require_once "./".DIR_CONTROLLERS."bancoControlador.php";
-$ins_banco = new bancoControlador();
-$lista_bancos = $ins_banco->datos_banco_controlador( 'contar', 0)->fetchAll();
+	require_once project_path(DIR_CONTROLLERS . 'bancoControlador.php');
+	$ins_banco = new bancoControlador();
+	$lista_bancos = $ins_banco->datos_banco_controlador( 'contar', 0)->fetchAll();
 
 if(empty($_SESSION['datos_factura'])) {
 	$num_factura = $ins_factura::obtener_nuevo_num_factura_controlador();
@@ -117,4 +117,4 @@ if(empty($_SESSION['datos_factura'])) {
 	</div>
 </div>
 <?php include_once 'invoice-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'factura.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'factura.php'); ?>

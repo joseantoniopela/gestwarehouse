@@ -1,9 +1,9 @@
 <?php
-	require_once "./".DIR_CONTROLLERS."ejercicioControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'ejercicioControlador.php');
 	$ins_ejercicio = new ejercicioControlador();
 
 	$modulo_activo = $ins_ejercicio->modulo_activo($pagina[0]);
-	require_once "./".DIR_CONFIG."paramsSearchList.php";
+	require_once project_path(DIR_CONFIG . 'paramsSearchList.php');
 ?>
 
 <div class="full-box page-header">
@@ -46,6 +46,6 @@
 ?>
 </div>
 
-<?php include_once './'.DIR_INCLUDES.'ejercicio.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'ejercicio.php'); ?>
 
-<?php include_once './'.DIR_INCLUDES.'search-list-fields.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'search-list-fields.php'); ?>

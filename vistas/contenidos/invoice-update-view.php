@@ -14,11 +14,11 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 </div>
 <div class="container-fluid">
 	<?php
-	require_once "./".DIR_CONTROLLERS."facturaControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'facturaControlador.php');
 	$ins_factura = new facturaControlador();
 	$datos_factura = $ins_factura->datos_factura_controlador( "unico", $pagina[1]);
 
-	require_once "./".DIR_CONTROLLERS."bancoControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'bancoControlador.php');
 	$ins_banco = new bancoControlador();
 	$lista_bancos = $ins_banco->datos_banco_controlador( 'contar', 0)->fetchAll();
 
@@ -42,7 +42,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 		// Obtenemos los datos del cliente y los ponemos en la sesión, por primera vez
 		// Para que en cada recarga no vuelva a obtener los datos
 		if(empty($_SESSION['cliente_eliminado'])) {
-			require_once "./".DIR_CONTROLLERS."clienteControlador.php";
+				require_once project_path(DIR_CONTROLLERS . 'clienteControlador.php');
 			$ins_cliente = new clienteControlador();
 			$datos_cliente = $ins_cliente->datos_cliente_controlador("unico", $lc->encryption( $campos['cliente_id']));
 			$campos_cliente = $datos_cliente->fetch();
@@ -155,4 +155,4 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 	<?php } ?>
 </div>
 <?php include_once 'invoice-modals-view.php'; ?>
-<?php include_once './'.DIR_INCLUDES.'factura.php'; ?>
+<?php include_once project_path(DIR_INCLUDES . 'factura.php'); ?>

@@ -1,11 +1,12 @@
 <?php
 	$peticionAjax=true;
-	require_once "../config/APP.php";
+	require_once dirname(__DIR__) . '/config/DIRS.php';
+	require_once project_path(DIR_CONFIG . 'APP.php');
 
 	if(isset($_POST['proveedor_proveedor_reg']) || isset($_POST['proveedor_id_up']) || isset($_POST['proveedor_id_del'])) {
 
 		/*--------- Instancia al controlador ---------*/
-		require_once "../".DIR_CONTROLLERS."proveedorControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'proveedorControlador.php');
 		$ins_proveedor = new proveedorControlador();
 
 		/*--------- Agregar un proveedor ---------*/

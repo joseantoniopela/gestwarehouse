@@ -23,11 +23,11 @@
 
 <div class="container-fluid">
 <?php
-	require_once "./".DIR_CONTROLLERS."productoControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'productoControlador.php');
 	$ins_producto = new productoControlador();
 	$datos_producto = $ins_producto->datos_producto_controlador("unico", $pagina[1]);
 
-	require_once "./".DIR_CONTROLLERS."familiaControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'familiaControlador.php');
 	$ins_familia = new familiaControlador();
 	$datos_familia = $ins_familia->datos_familia_controlador("contar", "");
 

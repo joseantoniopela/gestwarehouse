@@ -15,7 +15,7 @@ if($_SESSION['privilegio_gw'] < 1 || $_SESSION['privilegio_gw'] > 2) {
 </div>
 <div class="container-fluid">
 	<?php
-	require_once "./".DIR_CONTROLLERS."bancoControlador.php";
+	require_once project_path(DIR_CONTROLLERS . 'bancoControlador.php');
 	$ins_banco = new bancoControlador();
 
 	$datos_banco = $ins_banco->datos_banco_controlador( "unico", $pagina[1]);

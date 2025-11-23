@@ -1,12 +1,13 @@
 <?php
 	$peticionAjax=true;
-	require_once "../config/APP.php";
+	require_once dirname(__DIR__) . '/config/DIRS.php';
+	require_once project_path(DIR_CONFIG . 'APP.php');
 
 	if(isset($_POST['familia_familia_reg']) || isset($_POST['familia_id_up']) || isset($_POST['familia_id_del'])
 	  || isset($_POST['producto_familia_id'])) {
 
 		/*--------- Instancia al controlador ---------*/
-		require_once "../".DIR_CONTROLLERS."familiaControlador.php";
+		require_once project_path(DIR_CONTROLLERS . 'familiaControlador.php');
 		$ins_familia = new familiaControlador();
 
 		/*--------- Agregar un familia ---------*/
